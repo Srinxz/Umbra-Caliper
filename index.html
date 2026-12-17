@@ -60,3 +60,7 @@ cv.addEventListener('click',e=>{if(st!=='play')return;const q=cv.getBoundingClie
 function upd(dt){
  if(st!=='play')return;
  clock+=dt;t-=dt;if(msgT>0)msgT-=dt;
+ const L=LV[lv];
+ if(clock>=L.pen.start){if(!pen.on){pen.on=true;pen.x=-L.pen.w/2;pen.dir=1;}pen.x+=pen.dir*L.pen.v*dt;if(pen.x>W+L.pen.w/2)pen.dir=-1;if(pen.x<-L.pen.w/2)pen.dir=1;}
+ const lane=lanes[sel];
+ if(k.ArrowUp||k.w)adj(lane,25*dt);if(k.ArrowDown||k.s)adj(lane,-25*dt);
