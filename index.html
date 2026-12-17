@@ -56,3 +56,7 @@ addEventListener('keydown',e=>{const key=e.key.length===1?e.key.toLowerCase():e.
  if(st==='play'&&!e.repeat){if(key==='1')sel=0;if(key==='2'&&lanes[1])sel=1;if(e.key==='Tab')sel=(sel+1)%lanes.length;}if(key==='r'&&st!=='title')begin(lv);});
 addEventListener('keyup',e=>{k[e.key.length===1?e.key.toLowerCase():e.key]=0;});
 cv.addEventListener('wheel',e=>{if(st!=='play')return;e.preventDefault();adj(lanes[sel],e.deltaY<0?1:-1);},{passive:false});
+cv.addEventListener('click',e=>{if(st!=='play')return;const q=cv.getBoundingClientRect(),mx=(e.clientX-q.left)*W/q.width;let b=0;lanes.forEach((l,i)=>{if(Math.abs(mx-l.x)<Math.abs(mx-lanes[b].x))b=i;});sel=b;});
+function upd(dt){
+ if(st!=='play')return;
+ clock+=dt;t-=dt;if(msgT>0)msgT-=dt;
