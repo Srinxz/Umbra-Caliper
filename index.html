@@ -35,3 +35,10 @@ button.alt{background:var(--panel);border:1px solid var(--line);color:var(--ink)
 const W=800,H=500,cv=document.getElementById('c'),ctx=cv.getContext('2d'),GY=250,BY=445,BL=190;
 const LV=[
 {name:'Basic alignment',time:90,tol:2,budget:6,spawn:1.3,pen:{start:25,v:35,w:150},kick:[7,10],
+ lanes:[{x:400,o:[[40,4],[30,4],[50,4]]}]},
+{name:'Split lanes',time:100,tol:2,budget:7,spawn:1.0,pen:{start:6,v:55,w:180},kick:[4,7],
+ lanes:[{x:220,o:[[45,5],[25,5]]},{x:580,o:[[35,5],[55,5]]}]}];
+let lv=0,st='title',k={},lanes,pen,sel,t,budget,cx,cv_,tilt,integ,kickT,kickD,phase,score=0,base=0,msg='',msgT=0,clock=0,hs=0,adjd=0,done=0;
+function begin(i){lv=i;const L=LV[i];lanes=L.lanes.map(l=>({x:l.x,o:l.o,oi:0,n:0,gap:20+Math.floor(Math.random()*5)*5+3,sp:1,parts:[],locked:false,fin:false}));
+ pen={x:-100,dir:1,on:false};sel=0;t=L.time;budget=L.budget;cx=0;cv_=0;tilt=0;integ=100;kickT=5;kickD=0;phase=Math.random()*6;adjd=0;done=0;score=base;
+ st='play';document.getElementById('ov').style.display='none';}
