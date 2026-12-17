@@ -90,3 +90,32 @@ function txt(q,x,y,sz,al,col){ctx.font='700 '+sz+'px "Barlow Condensed","Arial N
 function draw(){
  const L=LV[lv];ctx.fillStyle='#141a30';ctx.fillRect(0,0,W,H);
  ctx.fillStyle='#1c2444';ctx.fillRect(0,GY+90,W,H);ctx.strokeStyle='#2c3566';ctx.lineWidth=2;ctx.beginPath();ctx.arc(W/2,GY+420,380,Math.PI*1.1,Math.PI*1.9);ctx.stroke();
+ lanes.forEach((l,i)=>{ctx.fillStyle='#232b50';ctx.fillRect(l.x-80,56,160,GY+40);ctx.fillStyle='#1a2040';ctx.fillRect(l.x-80,GY+44,160,46);
+  for(const p of l.parts){const px=l.x+(p.dxo||0);ctx.globalAlpha=Math.max(0,p.a);const hue=(p.w-20)*3+190;ctx.fillStyle='hsl('+hue+',55%,55%)';ctx.fillRect(px-p.w,p.y-11,p.w*2,22);txt(''+p.w,px,p.y+5,15,'center','#0b1022');ctx.globalAlpha=1;}
+  const g=l.gap;ctx.fillStyle=l.locked?'#8a5a3a':'#d6a64e';ctx.fillRect(l.x-g-18,GY-6,18,38);ctx.fillRect(l.x+g,GY-6,18,38);
+  ctx.strokeStyle=i===sel?'#fff':'#6a7399';ctx.lineWidth=i===sel?3:1;ctx.strokeRect(l.x-82,52,164,GY+44);
+  const o=l.fin?null:l.o[l.oi];
+  txt(lanes.length>1?'Lane '+(i+1):'Lane',l.x,44,18,'center','#9aa3c7');
+  if(o){txt('ORDER '+o[0]+' ±'+L.tol+'   '+l.n+'/'+o[1],l.x,GY+66,20,'center','#ffd98a');txt('Gap '+l.gap.toFixed(0)+(l.locked?'  LOCKED':''),l.x,GY+84,18,'center',l.locked?'#ff8a6a':Math.abs(l.gap-o[0])<=L.tol?'#7dffb0':'#eef0fa');}
+  else txt('LANE DONE',l.x,GY+72,22,'center','#7dffb0');});
+ if(pen.on){const gr=ctx.createLinearGradient(pen.x-L.pen.w/2,0,pen.x+L.pen.w/2,0);gr.addColorStop(0,'rgba(0,0,10,0)');gr.addColorStop(.3,'rgba(0,0,10,.55)');gr.addColorStop(.7,'rgba(0,0,10,.55)');gr.addColorStop(1,'rgba(0,0,10,0)');ctx.fillStyle=gr;ctx.fillRect(pen.x-L.pen.w/2,30,L.pen.w,H-30);}
+ ctx.save();ctx.translate(W/2,BY);ctx.rotate(tilt*.12);ctx.fillStyle='#d6a64e';ctx.fillRect(-BL,-5,BL*2,10);ctx.fillStyle='rgba(125,255,176,.35)';ctx.fillRect(-BL*.4,-5,BL*.8,10);
+ const hue=integ>50?190:0;ctx.fillStyle='hsl('+hue+',90%,70%)';ctx.beginPath();ctx.moveTo(cx*BL,-30);ctx.lineTo(cx*BL+10,-14);ctx.lineTo(cx*BL,-5);ctx.lineTo(cx*BL-10,-14);ctx.closePath();ctx.fill();ctx.restore();
+ txt('Crystal '+Math.round(integ)+'%',W/2,BY+40,18,'center',integ<40?'#ff6a55':'#9aa3c7');
+ ctx.fillStyle='rgba(8,10,22,.9)';ctx.fillRect(0,0,W,28);
+ txt('Level '+(lv+1)+': '+L.name,10,20,19);txt('Score '+score,250,20,19);
+ txt('Time '+Math.ceil(t),350,20,19,'left',t<12?'#ff6a55':'#eef0fa');
+ txt('Stock '+'■'.repeat(Math.max(0,budget)),440,20,19,'left',budget<=2?'#ff6a55':'#d6a64e');
+ txt(pen.on?'Penumbra active':'Penumbra in '+Math.max(0,Math.ceil(L.pen.start-clock))+'s',640,20,19,'left',pen.on?'#ff9a6a':'#9aa3c7');
+ let h='';
+ if(st==='play'){if(msgT>0)h=msg;else if(lv===0){if(!adjd)h='Hold W/S (or scroll) until the gap matches the order width, then parts of that width pass';else if(clock<L.pen.start)h='Keep the crystal in the green zone with A/D. The penumbra arrives soon';else h='Under the shadow the caliper locks. Set up the next order width before it arrives';}
+  else if(!adjd)h='Two lanes, two orders. Switch with 1/2, Tab or a click, then adjust each gap';}
+ if(h){ctx.fillStyle='rgba(8,10,22,.9)';ctx.fillRect(50,H-34,700,28);txt(h,W/2,H-14,19,'center');}
+}
+let lastT=performance.now();
+function loop(n){const dt=Math.min(.033,(n-lastT)/1000);lastT=n;upd(dt);draw();requestAnimationFrame(loop);}
+begin(0);st='title';document.getElementById('ov').style.display='flex';
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
