@@ -64,3 +64,8 @@ function upd(dt){
  if(clock>=L.pen.start){if(!pen.on){pen.on=true;pen.x=-L.pen.w/2;pen.dir=1;}pen.x+=pen.dir*L.pen.v*dt;if(pen.x>W+L.pen.w/2)pen.dir=-1;if(pen.x<-L.pen.w/2)pen.dir=1;}
  const lane=lanes[sel];
  if(k.ArrowUp||k.w)adj(lane,25*dt);if(k.ArrowDown||k.s)adj(lane,-25*dt);
+ tilt+=(((k.ArrowRight||k.d)?1:0)-((k.ArrowLeft||k.a)?1:0))*2.2*dt;tilt=Math.max(-1,Math.min(1,tilt));
+ kickT-=dt;if(kickT<=0){kickT=L.kick[0]+Math.random()*(L.kick[1]-L.kick[0]);kickD=(Math.random()<.5?-1:1)*.55;flash('Dome shudder! Rebalance the beam');}
+ kickD*=Math.pow(.35,dt);
+ const dist=.3*Math.sin(clock*.9+phase)+kickD;
+ cv_+=(1.7*(tilt+dist)-1.1*cv_)*dt;cx+=cv_*dt;
