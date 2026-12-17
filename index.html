@@ -69,3 +69,7 @@ function upd(dt){
  kickD*=Math.pow(.35,dt);
  const dist=.3*Math.sin(clock*.9+phase)+kickD;
  cv_+=(1.7*(tilt+dist)-1.1*cv_)*dt;cx+=cv_*dt;
+ if(Math.abs(cx)>=1)return end(false,'crystal');
+ if(Math.abs(cx)>.5)integ-=14*(Math.abs(cx)-.4)*dt;
+ if(integ<=0)return end(false,'crystal');
+ for(const l of lanes){
