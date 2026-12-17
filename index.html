@@ -32,3 +32,6 @@ button.alt{background:var(--panel);border:1px solid var(--line);color:var(--ink)
 </div>
 <div id="bar"><span>Caliper: W/S or up/down or mouse wheel &nbsp; Beam tilt: A/D or left/right &nbsp; Lane: 1/2, Tab or click</span><button class="alt" id="rs">Restart level</button></div>
 <script>
+const W=800,H=500,cv=document.getElementById('c'),ctx=cv.getContext('2d'),GY=250,BY=445,BL=190;
+const LV=[
+{name:'Basic alignment',time:90,tol:2,budget:6,spawn:1.3,pen:{start:25,v:35,w:150},kick:[7,10],
