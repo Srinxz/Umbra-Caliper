@@ -73,3 +73,7 @@ function upd(dt){
  if(Math.abs(cx)>.5)integ-=14*(Math.abs(cx)-.4)*dt;
  if(integ<=0)return end(false,'crystal');
  for(const l of lanes){
+  l.locked=pen.on&&Math.abs(pen.x-l.x)<L.pen.w/2;
+  if(!l.fin){l.sp-=dt;if(l.sp<=0){l.sp=L.spawn*(.85+Math.random()*.3);const tg=l.o[l.oi][0];const w=Math.random()<.45?tg:20+Math.floor(Math.random()*9)*5;l.parts.push({w,y:62,s:'f',dx:0,a:1});}}
+  for(const p of l.parts){
+   if(p.s==='f'){p.y+=90*dt;if(p.y>=GY){if(Math.abs(p.w-l.gap)<=L.tol){p.s='p';
