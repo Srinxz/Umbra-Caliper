@@ -86,3 +86,7 @@ function upd(dt){
  if(lanes.every(l=>l.fin))return end(true);
  if(t<=0){t=0;end(false,'time');}
 }
+function txt(q,x,y,sz,al,col){ctx.font='700 '+sz+'px "Barlow Condensed","Arial Narrow",Arial,sans-serif';ctx.textAlign=al||'left';ctx.fillStyle=col||'#eef0fa';ctx.fillText(q,x,y);}
+function draw(){
+ const L=LV[lv];ctx.fillStyle='#141a30';ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='#1c2444';ctx.fillRect(0,GY+90,W,H);ctx.strokeStyle='#2c3566';ctx.lineWidth=2;ctx.beginPath();ctx.arc(W/2,GY+420,380,Math.PI*1.1,Math.PI*1.9);ctx.stroke();
