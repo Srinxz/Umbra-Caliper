@@ -77,3 +77,7 @@ function upd(dt){
   if(!l.fin){l.sp-=dt;if(l.sp<=0){l.sp=L.spawn*(.85+Math.random()*.3);const tg=l.o[l.oi][0];const w=Math.random()<.45?tg:20+Math.floor(Math.random()*9)*5;l.parts.push({w,y:62,s:'f',dx:0,a:1});}}
   for(const p of l.parts){
    if(p.s==='f'){p.y+=90*dt;if(p.y>=GY){if(Math.abs(p.w-l.gap)<=L.tol){p.s='p';
+     if(!l.fin&&Math.abs(p.w-l.o[l.oi][0])<=L.tol){l.n++;score+=50;if(l.n>=l.o[l.oi][1]){score+=300;l.oi++;l.n=0;flash('Order complete! Next width '+(l.oi<l.o.length?l.o[l.oi][0]:'-'));if(l.oi>=l.o.length){l.fin=true;l.parts=l.parts.filter(q=>q.y>=GY);}}}
+     else{budget--;flash('Wrong width in the order bin!');if(budget<=0)return end(false,'stock');}}
+    else{p.s='r';p.dx=(p.w<l.gap?-1:1)*120;}}}
+   else if(p.s==='p'){p.y+=90*dt;if(p.y>330)p.a-=dt*3;}
