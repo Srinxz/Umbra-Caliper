@@ -45,3 +45,6 @@ function begin(i){lv=i;const L=LV[i];lanes=L.lanes.map(l=>({x:l.x,o:l.o,oi:0,n:0
 function flash(m){msg=m;msgT=2.5;}
 function end(win,why){st=win?'win':'lose';const o=document.getElementById('ov'),h=document.getElementById('oh'),p=document.getElementById('op'),b=document.getElementById('go');o.style.display='flex';
  if(win){const bonus=Math.ceil(t)*3+Math.round(integ)*2+budget*50;score+=bonus;
+  if(lv===0){base=score;h.textContent='Orders filled';p.textContent='All orders shipped. Score '+score+' (bonus '+bonus+' for time, crystal integrity and stock). Next: two lanes with separate orders, a faster penumbra and tighter timing.';b.textContent='Start level 2';}
+  else{hs=Math.max(hs,score);h.textContent='Dome balconies cleared';p.textContent='Final score '+score+' (best '+hs+').';b.textContent='Play again';}
+ }else{h.textContent=why==='crystal'?'Crystal lost':why==='stock'?'Stock contaminated':'Out of time';
