@@ -42,3 +42,6 @@ let lv=0,st='title',k={},lanes,pen,sel,t,budget,cx,cv_,tilt,integ,kickT,kickD,ph
 function begin(i){lv=i;const L=LV[i];lanes=L.lanes.map(l=>({x:l.x,o:l.o,oi:0,n:0,gap:20+Math.floor(Math.random()*5)*5+3,sp:1,parts:[],locked:false,fin:false}));
  pen={x:-100,dir:1,on:false};sel=0;t=L.time;budget=L.budget;cx=0;cv_=0;tilt=0;integ=100;kickT=5;kickD=0;phase=Math.random()*6;adjd=0;done=0;score=base;
  st='play';document.getElementById('ov').style.display='none';}
+function flash(m){msg=m;msgT=2.5;}
+function end(win,why){st=win?'win':'lose';const o=document.getElementById('ov'),h=document.getElementById('oh'),p=document.getElementById('op'),b=document.getElementById('go');o.style.display='flex';
+ if(win){const bonus=Math.ceil(t)*3+Math.round(integ)*2+budget*50;score+=bonus;
