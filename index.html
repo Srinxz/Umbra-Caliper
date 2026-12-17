@@ -81,3 +81,8 @@ function upd(dt){
      else{budget--;flash('Wrong width in the order bin!');if(budget<=0)return end(false,'stock');}}
     else{p.s='r';p.dx=(p.w<l.gap?-1:1)*120;}}}
    else if(p.s==='p'){p.y+=90*dt;if(p.y>330)p.a-=dt*3;}
+   else{p.y+=40*dt;p.dxo=(p.dxo||0)+p.dx*dt;p.a-=dt*.9;}}
+  l.parts=l.parts.filter(p=>p.a>0&&p.y<360);}
+ if(lanes.every(l=>l.fin))return end(true);
+ if(t<=0){t=0;end(false,'time');}
+}
